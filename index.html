@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#141414">
+    <meta name="description" content="Uber Eats tarzı yemek ve menü kataloğu PWA uygulaması">
+    <title>Uber Eats | Menü Kataloğu</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="uber1.png">
+    <link rel="apple-touch-icon" href="uber1.png">
+
+    <script src="app.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">
+                <div class="brand-badge" aria-hidden="true">
+                    <span>Uber</span><strong>Eats</strong>
+                </div>
+                <div class="brand-text">
+                    <h1>Uber <span>Eats</span></h1>
+                    <p>Lezzetli Yemekler &amp; Hızlı Teslimat Kataloğu</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <span class="delivery-pill">⚡ 20–30 dk Teslimat</span>
+                <button id="installBtn" hidden>Uygulamayı Yükle</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <div class="status-bar">
+            <div id="connectionStatus" class="status" role="status"></div>
+            <button id="themeBtn" type="button" aria-label="Tema değiştir" title="Tema değiştir">🌙</button>
+        </div>
+
+        <div class="search-area">
+            <input type="search"
+                   id="searchInput"
+                   aria-label="Yemek ara"
+                   placeholder="Yemek veya mutfak ara...">
+
+            <select id="categorySelect" aria-label="Mutfak kategorisi seç">
+                <option value="all">Tüm Mutfaklar</option>
+            </select>
+
+            <select id="sortSelect" aria-label="Fiyata göre sırala">
+                <option value="default">Önerilen Sıralama</option>
+                <option value="price-asc">Fiyat: Düşükten Yükseğe</option>
+                <option value="price-desc">Fiyat: Yüksekten Düşüğe</option>
+            </select>
+
+            <button id="favFilterBtn" type="button" aria-pressed="false">
+                ♡ Favori Yemekler
+            </button>
+
+            <button id="refreshBtn" type="button">
+                Yenile
+            </button>
+        </div>
+
+        <p id="message" role="status">
+            Menüler yükleniyor...
+        </p>
+
+        <section id="productList" class="product-grid"></section>
+
+        <section id="detailView" hidden>
+            <button id="backBtn" type="button">
+                ← Menüye Dön
+            </button>
+
+            <div id="productDetail"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        Uber Eats PWA | Web Tabanlı Mobil Programlama Laboratuvarı
+    </footer>
+
+</body>
+</html>

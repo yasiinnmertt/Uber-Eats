@@ -1,0 +1,455 @@
+:root {
+    --bg-color: #f6f6f6;
+    --surface-color: #ffffff;
+    --image-bg: #eeeeee;
+    --text-color: #141414;
+    --muted-text: #545454;
+    --primary-color: #06c167;
+    --primary-hover: #05a357;
+    --header-bg: #141414;
+    --border-color: #e2e2e2;
+    --chip-bg: #eefaf3;
+    --chip-text: #048848;
+    --card-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+}
+
+body.dark-theme {
+    --bg-color: #0d0d0d;
+    --surface-color: #191919;
+    --image-bg: #242424;
+    --text-color: #f5f5f5;
+    --muted-text: #a3a3a3;
+    --primary-color: #06c167;
+    --primary-hover: #10d475;
+    --header-bg: #000000;
+    --border-color: #2c2c2c;
+    --chip-bg: rgba(6, 193, 103, 0.16);
+    --chip-text: #2ce087;
+    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+/* Uber Eats Siyah & Yeşil Header */
+header {
+    background-color: var(--header-bg);
+    color: #ffffff;
+    padding: 18px 24px;
+    border-bottom: 3px solid #06c167;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
+}
+
+.header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.brand-badge {
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    background-color: #1f1f1f;
+    border: 1.5px solid #06c167;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.05;
+    font-size: 13px;
+    box-shadow: 0 0 14px rgba(6, 193, 103, 0.35);
+}
+
+.brand-badge span {
+    color: #ffffff;
+    font-weight: 700;
+}
+
+.brand-badge strong {
+    color: #06c167;
+    font-weight: 900;
+}
+
+.brand-text h1 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: #ffffff;
+}
+
+.brand-text h1 span {
+    color: #06c167;
+}
+
+.brand-text p {
+    margin: 4px 0 0;
+    font-size: 13px;
+    color: #bdbdbd;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.delivery-pill {
+    background-color: #242424;
+    color: #06c167;
+    border: 1px solid rgba(6, 193, 103, 0.4);
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.container {
+    width: 95%;
+    max-width: 1200px;
+    margin: 20px auto;
+    flex: 1;
+}
+
+/* Durum çubuğu + Tema ikonu yan yana */
+.status-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.status {
+    flex: 1;
+    min-width: 0;
+    height: 46px;
+    padding: 0 16px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+}
+
+.online {
+    background-color: var(--chip-bg);
+    color: var(--chip-text);
+    border: 1px solid rgba(6, 193, 103, 0.3);
+}
+
+.offline {
+    background-color: #fef3c7;
+    color: #92400e;
+    border: 1px solid #f59e0b;
+}
+
+#themeBtn {
+    flex-shrink: 0;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    font-size: 22px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1.5px solid var(--border-color);
+    box-shadow: var(--card-shadow);
+}
+
+#themeBtn:hover {
+    border-color: #06c167;
+    transform: translateY(-1px);
+}
+
+/* Arama ve Filtre Çubuğu */
+.search-area {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0;
+    flex-wrap: wrap;
+}
+
+#searchInput,
+#categorySelect,
+#sortSelect {
+    border: 1.5px solid var(--border-color);
+    border-radius: 999px;
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#searchInput {
+    flex: 2;
+    min-width: 190px;
+    padding: 12px 18px;
+    font-size: 15px;
+}
+
+#categorySelect,
+#sortSelect {
+    flex: 1;
+    min-width: 155px;
+    padding: 12px 16px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+#searchInput:focus,
+#categorySelect:focus,
+#sortSelect:focus {
+    border-color: #06c167;
+    box-shadow: 0 0 0 3px rgba(6, 193, 103, 0.2);
+}
+
+button {
+    background-color: #141414;
+    color: #ffffff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+body.dark-theme button {
+    background-color: #06c167;
+    color: #000000;
+}
+
+button:hover {
+    background-color: #06c167;
+    color: #000000;
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid #06c167;
+    outline-offset: 2px;
+}
+
+#installBtn {
+    background-color: #06c167;
+    color: #000000;
+}
+
+#installBtn:hover {
+    background-color: #10d475;
+}
+
+#favFilterBtn {
+    background-color: var(--surface-color);
+    color: var(--text-color);
+    border: 1.5px solid var(--border-color);
+}
+
+#favFilterBtn.active {
+    background-color: #06c167;
+    color: #000000;
+    border-color: #06c167;
+}
+
+/* Yemek Kartları Izgarası */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.product-card {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-4px);
+    border-color: #06c167;
+    box-shadow: 0 10px 24px rgba(6, 193, 103, 0.16);
+}
+
+.card-image-wrap {
+    position: relative;
+    width: 100%;
+    height: 175px;
+    background-color: var(--image-bg);
+}
+
+.product-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prep-badge {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    background-color: rgba(20, 20, 20, 0.88);
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+}
+
+.rating-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background-color: #ffffff;
+    color: #141414;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 4px 8px;
+    border-radius: 999px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.card-body {
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.product-card h3 {
+    font-size: 16px;
+    margin: 0 0 6px;
+}
+
+.category {
+    color: var(--muted-text);
+    font-size: 13px;
+}
+
+.price {
+    color: var(--primary-color);
+    font-size: 18px;
+    font-weight: 800;
+    margin: 10px 0 14px;
+}
+
+.card-actions {
+    margin-top: auto;
+    display: flex;
+    gap: 8px;
+}
+
+.card-actions .detail-btn {
+    flex: 1;
+}
+
+.fav-btn {
+    background-color: var(--image-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+    padding: 10px 14px;
+    font-size: 16px;
+}
+
+.fav-btn.is-favorite {
+    background-color: #06c167;
+    color: #000000;
+    border-color: #06c167;
+}
+
+#message {
+    color: var(--muted-text);
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* Detay Görünümü */
+#detailView {
+    background-color: var(--surface-color);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 22px;
+    box-shadow: var(--card-shadow);
+}
+
+#productDetail img {
+    display: block;
+    width: 100%;
+    max-width: 420px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 14px;
+    margin: 20px auto;
+}
+
+.ingredients-list {
+    padding-left: 20px;
+    line-height: 1.7;
+    color: var(--text-color);
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #141414;
+    color: #ffffff;
+    font-size: 14px;
+    border-top: 2px solid #06c167;
+}
+
+@media (max-width: 900px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .card-image-wrap {
+        height: 135px;
+    }
+
+    .product-card h3 {
+        font-size: 14px;
+    }
+}
